@@ -169,10 +169,10 @@ fn vs_main(
 	@location(1) color : vec3f
 ) -> VertexOutput {
 	var out : VertexOutput;
-	out.pos = 
+	out.pos =
 		perspective(90., uniforms.aspectRatio, .01, 100.)
 		* xform(0., 0., -5.)
-		* roty(uniforms.t) 
+		* roty(uniforms.t)
 		* vec4f(vertex * 2. - 1., 1.);
 	out.color = color;
 	return out;
@@ -192,7 +192,7 @@ fn fs_main(
 	local fsFunc = "fs_main"
 
 	-- so much shit ... just to bind a buffer ...
-	
+
 	local Uniforms = ffi.typeof[[struct {
 	float t;
 	float aspectRatio;
@@ -202,10 +202,9 @@ fn fs_main(
 	self.uniformsCPU.v[0].aspectRatio = self.width / self.height
 	self.uniformsGPU = WGPUBuffer{
 		device = self.device.id,
-		usage = bit.bor(
-			wgpu.WGPUBufferUsage_CopyDst,
-			wgpu.WGPUBufferUsage_Uniform
-		),
+		usage =
+			wgpu.WGPUBufferUsage_CopyDst |
+			wgpu.WGPUBufferUsage_Uniform,
 		size = self.uniformsCPU:getNumBytes(),
 	}
 	self.queue:writeBuffer(
@@ -220,10 +219,9 @@ fn fs_main(
 		entryCount = 1,
 		entries = ffi.typeof'WGPUBindGroupLayoutEntry[1]'{{
 			binding = 0,
-			visibility = bit.bor(
-				wgpu.WGPUShaderStage_Vertex,
-				wgpu.WGPUShaderStage_Fragment
-			),
+			visibility =
+				wgpu.WGPUShaderStage_Vertex |
+				wgpu.WGPUShaderStage_Fragment,
 			buffer = {
 				type = wgpu.WGPUBufferBindingType_Uniform,
 				minBindingSize = self.uniformsCPU:getNumBytes(),
@@ -312,10 +310,9 @@ print('vertexCount', self.vertexCount)
 	-- buffers
 	self.vertexGPU = WGPUBuffer{
 		device = self.device.id,
-		usage = bit.bor(
-			wgpu.WGPUBufferUsage_CopyDst,
-			wgpu.WGPUBufferUsage_Vertex
-		),
+		usage =
+			wgpu.WGPUBufferUsage_CopyDst |
+			wgpu.WGPUBufferUsage_Vertex,
 		size = self.vertexCPU:getNumBytes(),
 	}
 	self.queue:writeBuffer(
@@ -332,10 +329,9 @@ print('vertexGPU', self.vertexGPU)
 	end
 	self.colorGPU = WGPUBuffer{
 		device = self.device.id,
-		usage = bit.bor(
-			wgpu.WGPUBufferUsage_CopyDst,
-			wgpu.WGPUBufferUsage_Vertex
-		),
+		usage =
+			wgpu.WGPUBufferUsage_CopyDst |
+			wgpu.WGPUBufferUsage_Vertex,
 		size = self.colorCPU:getNumBytes()
 	}
 	self.queue:writeBuffer(
@@ -397,7 +393,7 @@ function WebGPUApp:update()
 			v.x = v.x / 60 + .5
 			v.y = v.y / 60 + .5
 			v.z = v.z / 60
-		
+
 			v[1].x = v.x + .1 * math.sin(t * 3.1)
 			v[1].y = v.y + .1 * math.sin(t * 3.2)
 			v[1].z = v.z + .1 * math.sin(t * 3.3)
@@ -405,7 +401,7 @@ function WebGPUApp:update()
 			v[2].y = v.y + .1 * math.sin(t * 3.5)
 			v[2].z = v.z + .1 * math.sin(t * 3.6)
 		for i=0,self.vertexCount-1 do
-		end	
+		end
 			local c = self.colorCPU.v + i
 			c.x = (c.x - .5) * 60
 			c.y = (c.y - .5) * 60
